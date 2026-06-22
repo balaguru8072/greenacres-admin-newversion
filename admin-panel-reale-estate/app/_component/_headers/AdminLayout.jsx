@@ -18,6 +18,7 @@ import SidebarContent from "./SidebarContent";
 
 export default function AdminLayout({ children }) {
     const router = useRouter();
+    const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
     const [sidebarOpen, setSidebarOpen] = useState(true);
     const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -30,7 +31,7 @@ export default function AdminLayout({ children }) {
 
     useEffect(() => {
         const handleClickOutside = (event) => {
-            if (profileRef.current && !profileRef.current.contains(event.target)) {
+            if (profileRef.current &&!profileRef.current.contains(event.target)) {
                 setProfileOpen(false);
             }
         };
@@ -42,7 +43,7 @@ export default function AdminLayout({ children }) {
     useEffect(() => {
         const fetchProfile = async () => {
             try {
-                const res = await fetch("http://localhost:5000/api/admin/profile", {
+                const res = await fetch(`${API_URL}/api/admin/profile`, {
                     credentials: "include",
                 });
 
@@ -61,11 +62,11 @@ export default function AdminLayout({ children }) {
         };
 
         fetchProfile();
-    }, [router]);
+    }, [router, API_URL]);
 
     const handleLogout = async () => {
         try {
-            const res = await fetch("http://localhost:5000/api/admin/logout", {
+            const res = await fetch(`${API_URL}/api/admin/logout`, {
                 method: "POST",
                 credentials: "include",
             });
@@ -93,19 +94,19 @@ export default function AdminLayout({ children }) {
 
     const toggleMenu = (menu) => {
         setOpenMenus((prev) => ({
-            ...prev,
-            [menu]: !prev[menu],
+           ...prev,
+            [menu]:!prev[menu],
         }));
     };
 
     // const notifications = [
-    //     { title: "8 New Members joined", time: "14 mins ago" },
-    //     { title: "4 Sales made", time: "22 mins ago" },
-    //     { title: "Nancy Doe Deleted account", time: "3 hours ago" },
-    //     { title: "Nancy Changed name", time: "2 hours ago" },
-    //     { title: "John Commented your post", time: "4 hours ago" },
-    //     { title: "John Updated status", time: "3 hours ago" },
-    //     { title: "Settings Updated", time: "Yesterday" },
+    // { title: "8 New Members joined", time: "14 mins ago" },
+    // { title: "4 Sales made", time: "22 mins ago" },
+    // { title: "Nancy Doe Deleted account", time: "3 hours ago" },
+    // { title: "Nancy Changed name", time: "2 hours ago" },
+    // { title: "John Commented your post", time: "4 hours ago" },
+    // { title: "John Updated status", time: "3 hours ago" },
+    // { title: "Settings Updated", time: "Yesterday" },
     // ];
 
     const tasks = [
@@ -270,7 +271,7 @@ export default function AdminLayout({ children }) {
                                 className="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-slate-100"
                             >
                                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">
-                                    {admin?.name ? admin.name.charAt(0).toUpperCase() : "A"}
+                                    {admin?.name? admin.name.charAt(0).toUpperCase() : "A"}
                                 </div>
 
                                 <span className="hidden text-sm font-medium text-slate-700 sm:block">
@@ -307,7 +308,7 @@ export default function AdminLayout({ children }) {
 
             <div className="flex pt-16">
                 <aside
-                    className={`hidden border-r bg-white transition-all duration-300 lg:block ${sidebarOpen ? "w-72" : "w-20"
+                    className={`hidden border-r bg-white transition-all duration-300 lg:block ${sidebarOpen? "w-72" : "w-20"
                         }`}
                 >
                     <SidebarContent
@@ -318,7 +319,7 @@ export default function AdminLayout({ children }) {
                 </aside>
 
                 <aside
-                    className={`fixed top-16 left-0 z-50 h-[calc(100vh-64px)] w-72 transform border-r bg-white transition-transform duration-300 lg:hidden ${mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"
+                    className={`fixed top-16 left-0 z-50 h-[calc(100vh-64px)] w-72 transform border-r bg-white transition-transform duration-300 lg:hidden ${mobileSidebarOpen? "translate-x-0" : "-translate-x-full"
                         }`}
                 >
                     <div className="flex items-center justify-between border-b px-4 py-3">

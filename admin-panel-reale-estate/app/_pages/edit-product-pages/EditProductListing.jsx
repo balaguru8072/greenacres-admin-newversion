@@ -18,8 +18,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import FileUploader from "@/app/_component/FileUploader";
 
-const BASE_URL = "http://localhost:5000";
-const API_BASE = "http://localhost:5000/api/listings";
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_BASE = `${process.env.NEXT_PUBLIC_API_URL}/api/listings`;
 
 export default function EditProductListing() {
   const { id } = useParams();
@@ -57,11 +57,11 @@ export default function EditProductListing() {
         const json = await res.json();
 
         const list = Array.isArray(json)
-          ? json
+         ? json
           : Array.isArray(json.data)
-          ? json.data
+         ? json.data
           : Array.isArray(json.listings)
-          ? json.listings
+         ? json.listings
           : [];
 
         const selected = list.find((item) => item._id === id);
@@ -71,7 +71,7 @@ export default function EditProductListing() {
         const coordinates = selected.location?.coordinates || [];
 
         setFormData({
-          type: selected.type === "Sale" ? "Sell" : selected.type || "",
+          type: selected.type === "Sale"? "Sell" : selected.type || "",
           propertytype: selected.propertytype || "",
           bedroom: selected.bedroom || "",
           bathroom: selected.bathroom || "",
@@ -119,14 +119,14 @@ export default function EditProductListing() {
     const { name, value } = e.target;
 
     setFormData((prev) => ({
-      ...prev,
+     ...prev,
       [name]: value,
     }));
   };
 
   const handleSelectChange = (name, value) => {
     setFormData((prev) => ({
-      ...prev,
+     ...prev,
       [name]: value,
     }));
   };
@@ -134,7 +134,7 @@ export default function EditProductListing() {
   const buildFormPayload = () => {
     const fd = new FormData();
 
-    fd.append("type", formData.type === "Sell" ? "Sale" : formData.type);
+    fd.append("type", formData.type === "Sell"? "Sale" : formData.type);
     fd.append("propertytype", formData.propertytype);
     fd.append("bedroom", formData.bedroom);
     fd.append("bathroom", formData.bathroom);
@@ -225,7 +225,7 @@ export default function EditProductListing() {
                         className="cursor-pointer p-3 text-sm hover:bg-gray-100"
                         onClick={() => {
                           setFormData((prev) => ({
-                            ...prev,
+                           ...prev,
                             address: item.properties.name || "",
                             lat: item.geometry.coordinates[1],
                             lng: item.geometry.coordinates[0],
@@ -370,7 +370,7 @@ export default function EditProductListing() {
               </Button>
 
               <Button type="submit" disabled={isLoading}>
-                {isLoading ? (
+                {isLoading? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     Updating...

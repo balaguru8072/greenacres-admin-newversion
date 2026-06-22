@@ -83,7 +83,7 @@ export default function DashboardPage() {
         try {
             setLoading(true);
 
-            const res = await fetch("http://localhost:5000/api/listings", {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/listings`, {
                 cache: "no-store",
             });
 

@@ -17,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import FileUploader from "@/app/_component/FileUploader";
 
-const API_BASE = "http://localhost:5000/api/listings";
+const API_BASE = `${process.env.NEXT_PUBLIC_API_URL}/api/listings`;
 
 function EditListing() {
   const [formData, setFormData] = useState({
@@ -57,18 +57,18 @@ function EditListing() {
   // ── Generic field handlers ──────────────────────────────────────────────────
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({...prev, [name]: value }));
   };
 
   const handleSelectChange = (name, value) => {
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({...prev, [name]: value }));
   };
 
   // ── Build payload matching your Mongoose schema ─────────────────────────────
   const buildFormPayload = () => {
     const fd = new FormData();
 
-    fd.append("type", formData.type === "Sell" ? "Sale" : formData.type);
+    fd.append("type", formData.type === "Sell"? "Sale" : formData.type);
     fd.append("propertytype", formData.propertytype);
     fd.append("description", formData.description);
     fd.append("address", formData.address);
@@ -85,12 +85,12 @@ function EditListing() {
     ];
 
     numericFields.forEach((key) => {
-      if (formData[key] !== "") {
+      if (formData[key]!== "") {
         fd.append(key, Number(formData[key]));
       }
     });
 
-    if (formData.lat !== "" && formData.lng !== "") {
+    if (formData.lat!== "" && formData.lng!== "") {
       fd.append("lat", formData.lat);
       fd.append("lng", formData.lng);
     }
@@ -110,9 +110,9 @@ function EditListing() {
       const payload = buildFormPayload();
       if (publish) payload.append("published", "true"); // extend schema if needed
 
-      const res = await fetch("http://localhost:5000/api/listings/createlisting", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/listings/createlisting`, {
         method: "POST",
-        // ⚠️  Do NOT set Content-Type manually — browser sets multipart boundary
+        // ⚠ Do NOT set Content-Type manually — browser sets multipart boundary
         body: payload,
       });
 
@@ -125,7 +125,7 @@ function EditListing() {
 
       setSuccessMsg(
         publish
-          ? "Listing published successfully! 🎉"
+         ? "Listing published successfully! 🎉"
           : "Listing saved as draft."
       );
     } catch (err) {
@@ -183,7 +183,7 @@ function EditListing() {
                         className="cursor-pointer p-3 text-sm hover:bg-gray-100"
                         onClick={() => {
                           setFormData((prev) => ({
-                            ...prev,
+                           ...prev,
                             address: item.properties.name || "",
                             lat: item.geometry.coordinates[1],
                             lng: item.geometry.coordinates[0],
@@ -303,12 +303,12 @@ function EditListing() {
                 disabled={isLoading}
                 onClick={handleSave}
               >
-                {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                {isLoading? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                 Save
               </Button>
 
               <Button className="font-bold" type="submit" disabled={isLoading}>
-                {isLoading ? (
+                {isLoading? (
                   <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Saving...</>
                 ) : (
                   "Save & Publish"

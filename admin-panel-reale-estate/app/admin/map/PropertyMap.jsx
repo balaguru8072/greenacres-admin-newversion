@@ -11,7 +11,7 @@ import L from "leaflet";
 
 import "leaflet/dist/leaflet.css";
 
-const API_URL = "http://localhost:5000/api/listings";
+const API_URL = `${process.env.NEXT_PUBLIC_API_URL}/api/listings`;
 
 const icon = new L.Icon({
     iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
@@ -24,9 +24,9 @@ export default function PropertyMap() {
     const [properties, setProperties] = useState([]);
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/listings")
-            .then((res) => res.json())
-            .then((data) => {
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/listings`)
+           .then((res) => res.json())
+           .then((data) => {
                 // console.log("API DATA:", data);
 
                 let listings = [];
@@ -53,7 +53,7 @@ export default function PropertyMap() {
 
                 setProperties(validListings);
             })
-            .catch((err) => console.log(err));
+           .catch((err) => console.log(err));
     }, []);
 
     return (
@@ -85,7 +85,7 @@ export default function PropertyMap() {
                                     <div className="w-[220px]">
                                         {item.images?.[0] && (
                                             <img
-                                                src={`http://localhost:5000${item.images[0]}`}
+                                                src={`${process.env.NEXT_PUBLIC_API_URL}${item.images[0]}`}
                                                 alt="property"
                                                 className="mb-2 h-[120px] w-full rounded-md object-cover"
                                             />

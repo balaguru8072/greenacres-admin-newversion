@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-const BASE_URL = "http://localhost:5000";
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export default function PropertyListPage() {
   const [properties, setProperties] = useState([]);
@@ -29,7 +29,7 @@ export default function PropertyListPage() {
         setLoading(true);
         setError(null);
 
-        const response = await fetch("http://localhost:5000/api/listings");
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/listings`);
 
         if (!response.ok) {
           throw new Error(`Failed to fetch listings: ${response.status}`);
@@ -44,8 +44,8 @@ export default function PropertyListPage() {
         const mapped = json.data.map((item) => ({
           id: item._id,
           image: `${BASE_URL}${item.images?.[0] || ""}`,
-          status: item.type === "Sale" ? "For Sale" : "For Rent",
-          statusColor: item.type === "Sale" ? "bg-red-500" : "bg-amber-500",
+          status: item.type === "Sale"? "For Sale" : "For Rent",
+          statusColor: item.type === "Sale"? "bg-red-500" : "bg-amber-500",
           price: `$${item.price.toLocaleString()}`,
           title: `${item.bedroom}BHK ${item.propertytype}, ${item.address}`,
           address: item.address,
@@ -114,7 +114,7 @@ export default function PropertyListPage() {
         )}
 
         {/* Property List */}
-        {!loading && !error && (
+        {!loading &&!error && (
           <div className="space-y-6">
             {properties.map((property) => (
               <div

@@ -17,10 +17,10 @@ export default function ChatPage({ params }) {
     if (Array.isArray(apiMessages) && apiMessages.length > 0) {
       return apiMessages.map((msg) => ({
         id: msg._id || msg.id,
-        type: msg.sender === "admin" ? "admin" : "user",
+        type: msg.sender === "admin"? "admin" : "user",
         text: msg.text || msg.message || "No message",
         time: msg.createdAt
-          ? new Date(msg.createdAt).toLocaleTimeString([], {
+        ? new Date(msg.createdAt).toLocaleTimeString([], {
               hour: "2-digit",
               minute: "2-digit",
             })
@@ -35,7 +35,7 @@ export default function ChatPage({ params }) {
         type: "user",
         text: contactData.message || "No message",
         time: contactData.createdAt
-          ? new Date(contactData.createdAt).toLocaleTimeString([], {
+        ? new Date(contactData.createdAt).toLocaleTimeString([], {
               hour: "2-digit",
               minute: "2-digit",
             })
@@ -48,12 +48,12 @@ export default function ChatPage({ params }) {
   useEffect(() => {
     const loadChat = async () => {
       try {
-        await fetch(`http://localhost:5000/api/contacts/${id}/read`, {
+        await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/contacts/${id}/read`, {
           method: "PUT",
         });
 
         const contactRes = await fetch(
-          `http://localhost:5000/api/contacts/${id}`
+          `${process.env.NEXT_PUBLIC_API_URL}/api/contacts/${id}`
         );
         const contactData = await contactRes.json();
 
@@ -64,11 +64,11 @@ export default function ChatPage({ params }) {
 
         setContact(contactData.contact);
 
-        const chatRes = await fetch(`http://localhost:5000/api/chats/${id}`);
+        const chatRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/chats/${id}`);
         const chatData = await chatRes.json();
 
         const finalMessages = formatMessages(
-          chatData.success ? chatData.messages : [],
+          chatData.success? chatData.messages : [],
           contactData.contact
         );
 
@@ -105,7 +105,7 @@ export default function ChatPage({ params }) {
     setSending(true);
 
     try {
-      const res = await fetch("http://localhost:5000/api/chats/send", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/chats/send`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -122,8 +122,8 @@ export default function ChatPage({ params }) {
         setMessages((prev) =>
           prev.map((msg) =>
             msg.id === tempId
-              ? {
-                  ...msg,
+            ? {
+                 ...msg,
                   id: data.message?._id || tempId,
                   status: "sent",
                 }
@@ -133,7 +133,7 @@ export default function ChatPage({ params }) {
       } else {
         setMessages((prev) =>
           prev.map((msg) =>
-            msg.id === tempId ? { ...msg, status: "failed" } : msg
+            msg.id === tempId? {...msg, status: "failed" } : msg
           )
         );
         alert(data.message || "Message failed");
@@ -141,7 +141,7 @@ export default function ChatPage({ params }) {
     } catch (error) {
       setMessages((prev) =>
         prev.map((msg) =>
-          msg.id === tempId ? { ...msg, status: "failed" } : msg
+          msg.id === tempId? {...msg, status: "failed" } : msg
         )
       );
       alert("Server error");
@@ -177,7 +177,7 @@ export default function ChatPage({ params }) {
         </div>
 
         <div className="flex-1 space-y-4 overflow-y-auto bg-[#efe7dd] p-5">
-          {messages.length === 0 ? (
+          {messages.length === 0? (
             <p className="text-center text-sm text-gray-500">
               No messages loaded
             </p>
@@ -186,13 +186,13 @@ export default function ChatPage({ params }) {
               <div
                 key={msg.id}
                 className={`flex ${
-                  msg.type === "admin" ? "justify-end" : "justify-start"
+                  msg.type === "admin"? "justify-end" : "justify-start"
                 }`}
               >
                 <div
                   className={`max-w-[75%] rounded-2xl px-4 py-3 shadow-sm ${
                     msg.type === "admin"
-                      ? "rounded-br-none bg-[#dcf8c6]"
+                    ? "rounded-br-none bg-[#dcf8c6]"
                       : "rounded-bl-none bg-white"
                   }`}
                 >
@@ -235,7 +235,7 @@ export default function ChatPage({ params }) {
             disabled={sending}
             className="flex h-[50px] w-[50px] items-center justify-center rounded-full bg-[#075e54] text-white hover:bg-[#064c44] disabled:opacity-60"
           >
-            {sending ? (
+            {sending? (
               <Clock size={20} className="animate-spin" />
             ) : (
               <Send size={20} />

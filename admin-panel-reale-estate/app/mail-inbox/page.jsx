@@ -13,7 +13,7 @@ export default function MailInboxPage() {
     useEffect(() => {
         const getContacts = async () => {
             try {
-                const res = await fetch("http://localhost:5000/api/contacts");
+                const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/contacts`);
                 const data = await res.json();
 
                 if (data.success) {
@@ -35,7 +35,7 @@ export default function MailInboxPage() {
             if (!confirmDelete) return;
 
             const res = await fetch(
-                `http://localhost:5000/api/contacts/${id}`,
+                `${process.env.NEXT_PUBLIC_API_URL}/api/contacts/${id}`,
                 {
                     method: "DELETE",
                 }
@@ -47,7 +47,7 @@ export default function MailInboxPage() {
                 setContacts((prev) => prev.filter((item) => item._id !== id));
 
                 // ✅ SUCCESS TOAST
-                toast.success("Message deleted successfully 🗑️");
+                toast.success("Message deleted successfully 🗑");
             } else {
                 toast.error(data.message || "Delete failed");
             }
@@ -76,9 +76,9 @@ export default function MailInboxPage() {
                                 key={item._id}
                                 href={`/mail-inbox/${item._id}`}
                                 className={`block border-b p-5 transition ${isReplied
-                                    ? "bg-gray-100"
+                                   ? "bg-gray-100"
                                     : isRead
-                                        ? "bg-blue-50"
+                                       ? "bg-blue-50"
                                         : "bg-yellow-50"
                                     }`}
                             >
@@ -86,9 +86,9 @@ export default function MailInboxPage() {
                                     <div className="flex gap-4 flex-1">
                                         <div
                                             className={`flex h-11 w-11 items-center justify-center rounded-full text-white ${isReplied
-                                                ? "bg-green-600"
+                                               ? "bg-green-600"
                                                 : isRead
-                                                    ? "bg-blue-600"
+                                                   ? "bg-blue-600"
                                                     : "bg-orange-500"
                                                 }`}
                                         >

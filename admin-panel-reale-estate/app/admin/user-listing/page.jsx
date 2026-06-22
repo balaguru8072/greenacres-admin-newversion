@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-const API_URL = "http://localhost:5000/api/users/admin/all-users"; // change if your API is different
+const API_URL = `${process.env.NEXT_PUBLIC_API_URL}/api/users/admin/all-users`; // change if your API is different
 
 export default function ContactListPage() {
     const [users, setUsers] = useState([]);
@@ -218,7 +218,6 @@ export default function ContactListPage() {
                                                             className="rounded-full object-cover"
                                                         />
 
-
                                                         <div>
                                                             <p className="font-semibold text-slate-800">
                                                                 {item.name || "No Name"}
@@ -298,7 +297,7 @@ export default function ContactListPage() {
                                         key={page}
                                         onClick={() => setCurrentPage(page)}
                                         className={`h-9 w-9 rounded-lg border text-sm ${page === currentPage
-                                            ? "bg-blue-600 text-white"
+                                           ? "bg-blue-600 text-white"
                                             : "bg-white text-slate-600 hover:bg-slate-100"
                                             }`}
                                     >

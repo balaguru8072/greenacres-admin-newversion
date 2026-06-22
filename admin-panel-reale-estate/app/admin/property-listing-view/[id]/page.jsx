@@ -17,7 +17,7 @@ import {
     Ruler,
 } from "lucide-react";
 
-const BASE_URL = "http://localhost:5000";
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 const PropertyMap = dynamic(() => import("./PropertyMap"), {
     ssr: false,
@@ -42,7 +42,7 @@ export default function PropertyDetailsPage() {
                 setLoading(true);
                 setError("");
 
-                const res = await fetch(`${BASE_URL}/api/listings`);
+                const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/listings`);
 
                 if (!res.ok) {
                     throw new Error("Failed to fetch property");
@@ -51,11 +51,11 @@ export default function PropertyDetailsPage() {
                 const json = await res.json();
 
                 const list = Array.isArray(json)
-                    ? json
+                  ? json
                     : Array.isArray(json.data)
-                        ? json.data
+                      ? json.data
                         : Array.isArray(json.listings)
-                            ? json.listings
+                          ? json.listings
                             : [];
 
                 const selected = list.find((item) => item._id === id);
@@ -85,7 +85,7 @@ export default function PropertyDetailsPage() {
         );
     }
 
-    if (error || !property) {
+    if (error ||!property) {
         return (
             <div className="min-h-screen bg-slate-100 p-6">
                 <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-600">
@@ -131,7 +131,7 @@ export default function PropertyDetailsPage() {
                     </Link>
 
                     <span
-                        className={`rounded-full px-4 py-2 text-sm font-semibold text-white ${property.type === "Sale" ? "bg-red-500" : "bg-amber-500"
+                        className={`rounded-full px-4 py-2 text-sm font-semibold text-white ${property.type === "Sale"? "bg-red-500" : "bg-amber-500"
                             }`}
                     >
                         For {property.type}
@@ -188,7 +188,7 @@ export default function PropertyDetailsPage() {
                             Location Map
                         </h3>
 
-                        {lat && lng ? (
+                        {lat && lng? (
                             <PropertyMap
                                 lat={lat}
                                 lng={lng}
